@@ -1,9 +1,250 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../js/**/*.jsx';
+@source '../views/**/*.blade.php';
+
+:root {
+    --black: #000000;
+    --navy: #14213d;
+    --amber: #fca311;
+    --gray: #e5e5e5;
+    --white: #ffffff;
+
+    --background: #e5e5e5;
+    --foreground: #14213d;
+
+    --card: #ffffff;
+    --card-foreground: #14213d;
+
+    --popover: #ffffff;
+    --popover-foreground: #14213d;
+
+    --primary: #fca311;
+    --primary-foreground: #000000;
+
+    --secondary: #14213d;
+    --secondary-foreground: #ffffff;
+
+    --muted: #e5e5e5;
+    --muted-foreground: rgb(20 33 61 / 0.64);
+
+    --accent: #fca311;
+    --accent-foreground: #000000;
+
+    --destructive: #14213d;
+    --destructive-foreground: #ffffff;
+
+    --border: rgb(20 33 61 / 0.14);
+    --input: rgb(20 33 61 / 0.18);
+    --ring: #fca311;
+
+    --surface: #ffffff;
+    --surface-hover: rgb(20 33 61 / 0.05);
+    --border-strong: #14213d;
+    --primary-strong: #14213d;
+    --primary-soft: rgb(252 163 17 / 0.16);
+    --olive: #14213d;
+    --danger: #14213d;
+    --danger-solid: #14213d;
+    --danger-solid-foreground: #ffffff;
+    --warning: #14213d;
+    --info: #14213d;
+    --success: #14213d;
+
+    --radius: 0.625rem;
+}
+
+.dark {
+    --background: #000000;
+    --foreground: #ffffff;
+
+    --card: #14213d;
+    --card-foreground: #ffffff;
+
+    --popover: #14213d;
+    --popover-foreground: #ffffff;
+
+    --primary: #fca311;
+    --primary-foreground: #000000;
+
+    --secondary: rgb(255 255 255 / 0.08);
+    --secondary-foreground: #ffffff;
+
+    --muted: rgb(255 255 255 / 0.06);
+    --muted-foreground: rgb(229 229 229 / 0.66);
+
+    --accent: #fca311;
+    --accent-foreground: #000000;
+
+    --destructive: #fca311;
+    --destructive-foreground: #000000;
+
+    --border: rgb(229 229 229 / 0.16);
+    --input: rgb(229 229 229 / 0.2);
+    --ring: #fca311;
+
+    --surface: #14213d;
+    --surface-hover: rgb(255 255 255 / 0.07);
+    --border-strong: #fca311;
+    --primary-strong: #fca311;
+    --primary-soft: rgb(252 163 17 / 0.14);
+    --olive: #fca311;
+    --danger: #fca311;
+    --danger-solid: #fca311;
+    --danger-solid-foreground: #000000;
+    --warning: #fca311;
+    --info: #e5e5e5;
+    --success: #e5e5e5;
+}
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-surface: var(--surface);
+    --color-surface-hover: var(--surface-hover);
+    --color-border-strong: var(--border-strong);
+    --color-primary-strong: var(--primary-strong);
+    --color-primary-soft: var(--primary-soft);
+    --color-olive: var(--olive);
+    --color-danger: var(--danger);
+    --color-danger-solid: var(--danger-solid);
+    --color-danger-solid-foreground: var(--danger-solid-foreground);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --color-success: var(--success);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+        outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+    }
+
+    html {
+        color-scheme: light;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+    }
+
+    button,
+    [role='button'] {
+        cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [role='button']:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+
+    button:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+}
+
+@layer utilities {
+    .auth-logo {
+        height: 5rem;
+        width: auto;
+    }
+
+    .sidebar-logo {
+        height: 3rem;
+        width: auto;
+    }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: color-mix(in srgb, var(--border-strong) 55%, transparent);
+        border-radius: 9999px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+}
+
+@keyframes bell-sway {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(12deg);
+    }
+
+    75% {
+        transform: rotate(-8deg);
+    }
+}
+
+[data-sonner-toaster] {
+    --normal-bg: var(--card);
+    --normal-text: var(--card-foreground);
+    --normal-border: var(--border);
+    --border-radius: var(--radius);
+}
+
+[data-sonner-toast] {
+    font-family: var(--font-sans);
 }

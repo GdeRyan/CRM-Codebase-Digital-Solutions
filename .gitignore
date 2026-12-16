@@ -32,8 +32,9 @@ opencode.json
 
 # md files
 /AGENTS.md
-/PRD.md
 /MVP.md
+/docs
+/blueprint
 
 # agents ai (skills)
 /.agents

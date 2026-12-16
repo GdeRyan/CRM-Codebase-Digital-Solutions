@@ -2,24 +2,29 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Seeder utama aplikasi CRM.
+ * Seeder ini memanggil seeder lain.
+ * Data demo hanya untuk lokal.
+ */
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Jalankan seeder aplikasi.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Data dasar selalu tersedia.
+        $this->call(CleanSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Data demo hanya untuk lingkungan lokal.
+        if (app()->environment('local')) {
+            $this->call(DemoDataSeeder::class);
+        }
     }
 }
